@@ -398,6 +398,10 @@ body.home #overview.on{display:block;min-height:0}
 .node:focus-visible .ring{stroke:var(--deep)!important;stroke-width:4}
 .node text{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .node text.sub{font-size:12px;font-weight:400;fill:var(--muted)}
+body.home .navgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px;margin-left:auto;margin-right:auto}
+body.home .navgrid .ncard{flex:none}
+@media (max-width:900px){body.home .navgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body.home .navgrid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="shell">
 <aside class="side">
