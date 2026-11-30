@@ -9,46 +9,32 @@ const chNo = n => `第${n}章`;
 
 /* ---------- 总览 ---------- */
 function renderOverview() {
-  const ic = {
-    lifelines:`<path d="M6 10h26M6 20h18M6 30h30" stroke-width="5" stroke-linecap="round"/><path d="M28 4v32" stroke-dasharray="3 3" stroke-width="1.5"/>`,
-    relations:`<rect x="14" y="3" width="12" height="9" rx="2"/><rect x="3" y="28" width="12" height="9" rx="2"/><rect x="25" y="28" width="12" height="9" rx="2"/><path d="M20 12v8M9 28v-8h22v8" fill="none"/>`,
-    map:`<path d="M20 37s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19Z" fill="none"/><circle cx="20" cy="17" r="4"/>`,
-    voices:`<path d="M5 8h30v19H17l-8 7v-7H5Z" fill="none"/><path d="M11 15h18M11 21h12" fill="none"/>`,
-    events:`<circle cx="9" cy="9" r="3"/><circle cx="9" cy="20" r="3"/><circle cx="9" cy="31" r="3"/><path d="M16 9h18M16 20h14M16 31h18" fill="none"/>`,
-    chapters:`<path d="M20 9c-5-4-11-4-16-3v27c5-1 11-1 16 3 5-4 11-4 16-3V6c-5-1-11-1-16 3Z M20 9v27" fill="none"/>`,
-    world:`<circle cx="20" cy="20" r="15" fill="none"/><path d="M5 20h30M20 5c-6 7-6 23 0 30M20 5c6 7 6 23 0 30" fill="none"/>`
-  };
-  const sec = [
-    ["lifelines","生命线","每个人一条进度条，从出生画到离世，全部与乌尔苏拉的一生对齐。"],
-    ["relations","关系图","七代家谱，区分婚姻、情人、收养与乱伦，另有共用名字的人对照。"],
-    ["map","事件地图","马孔多镇、布恩迪亚宅、真实的加勒比海岸，每件事标在发生的地方，并注明历史原型。"],
-    ["voices","人物自述","每个人的身份说明、全部牵连和第一人称自述。"],
-    ["events","大事年表","四十件大事的章节、估算年份、地点和在场人物，可以筛选。"],
-    ["chapters","逐章导读","给没有标题的二十章起名，写梗概和每章值得留意的地方。"],
-    ["world","意象","冰块、黄蝴蝶、猪尾巴、羊皮卷，反复出现的物件各指向什么。"]
-  ];
-  const lineup = ["jab","col","arc","a2","au","ab","last"];
-  const groups = [1,2,3,4,5,6,7].map(g => [GEN[g], CHARS.filter(c => c.gen === g)]).concat([["家族之外", CHARS.filter(c => c.gen === 0)]]);
+  const tab = st.homeTab || "people";
+  const pages = [["relations","关系图"],["lifelines","生命线"],["map","事件地图"],["voices","人物自述"],["events","大事年表"],["chapters","逐章导读"],["world","意象"]];
+  const people = `<div class="hgrid">${CHARS.map(c => `<a href="#voices" data-sel="${c.id}" class="hcard" title="${c.role}：${c.one}">${avatar(c.id, 56)}<b>${c.short}</b><small>${c.gen ? GEN[c.gen] : "家族之外"}</small></a>`).join("")}</div>`;
   $("#overview").innerHTML = `
-  <header class="hero">
-    <p class="eyebrow">加西亚·马尔克斯　1967　范晔译本</p>
-    <h1 class="htitle">百年孤独</h1>
-    <p class="hsub">Cien años de soledad · Macondo Companion</p>
-    <div class="lineup">${lineup.map((id, i) => `<a href="#voices" data-sel="${id}" style="z-index:${10 - i}" title="${C[id].short}，${GEN[C[id].gen]}">${avatar(id, 76)}</a>`).join("")}</div>
+  <header class="htop">
+    <a class="hbrand" href="#overview">《百年孤独》伴读<small>Macondo Companion</small></a>
+    <nav class="hnav" aria-label="页面">${pages.map(([k, t]) => `<a href="#${k}">${t}</a>`).join("")}</nav>
   </header>
-  <div class="stats">
-    <div><b>7</b><span>代人</span></div><div><b>20</b><span>章</span></div><div><b>${CHARS.length}</b><span>位主要人物</span></div><div><b>${EVENTS.length}</b><span>件大事</span></div>
+  <section class="hhero">
+    <div>
+      <p class="eyebrow">加西亚·马尔克斯　1967　范晔译本</p>
+      <h1 class="htitle">百年孤独</h1>
+      <p class="hsub">Cien años de soledad</p>
+    </div>
+    <div class="stats">
+      <div><b>7</b><span>代人</span></div><div><b>20</b><span>章</span></div><div><b>${CHARS.length}</b><span>位人物</span></div><div><b>${EVENTS.length}</b><span>件大事</span></div>
+    </div>
+  </section>
+  <div class="hbar">
+    <div class="seg" role="group" aria-label="切换视图"><button data-ht="people" aria-pressed="${tab === "people"}">人物群像</button><button data-ht="tree" aria-pressed="${tab === "tree"}">关系图</button></div>
+    <span class="muted">点任何一个人物，查看身份说明与自述</span>
   </div>
-  <section class="hsec">
-    <h2 class="htw">从这里开始</h2>
-    <div class="navgrid">${sec.map(([k, t, d]) => `<a class="ncard" href="#${k}"><svg viewBox="0 0 40 40" class="nic" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p><span class="go">进入 →</span></a>`).join("")}</div>
-  </section>
-  <section class="hsec">
-    <h2 class="htw">人物群像</h2>
-    <p class="hnote">头像为本站原创插图，依据书中描写的标志性特征绘制。点头像查看此人在关系图中的位置。</p>
-    ${groups.map(([t, list]) => `<div class="genblock"><div class="genhead"><span>${t}</span></div><div class="genrow2">${list.map(c => `<a href="#voices" data-sel="${c.id}" class="gcard">${avatar(c.id, 76)}<b>${c.short}</b><small>${c.one}</small></a>`).join("")}</div></div>`).join("")}
-  </section>
-`;
+  <div class="hpanel">${tab === "people" ? people : `<div class="htree">${treeSVG()}</div>`}</div>`;
+  $("#overview").querySelectorAll("[data-ht]").forEach(b => b.onclick = () => { st.homeTab = b.dataset.ht; renderOverview(); });
+  const go = id => { st.voice = id; location.hash = "#voices"; };
+  $("#overview").querySelectorAll(".htree [data-id]").forEach(n => { n.onclick = () => go(n.dataset.id); n.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(n.dataset.id); } }; });
 }
 
 /* ---------- 生命线 ---------- */
