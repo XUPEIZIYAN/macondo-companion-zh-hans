@@ -366,3 +366,31 @@ body.home #overview.on{display:flex;flex-direction:column;flex:1;min-height:100v
 .hcard b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .htree svg{height:calc(100vh - 250px)}
 .htree svg{height:calc(100vh - 300px)}
+.hero2{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0 32px}
+.hero2 .stats{margin-top:26px;max-width:760px;width:100%;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero2 .stats div{padding:14px 8px}
+.hero2 .lineup{margin-top:28px}
+body.home #overview.on{min-height:calc(100vh - 24px)}
+.hcards{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:26px;width:100%;max-width:1400px}
+.hcards .ncard{padding:14px 14px 12px;text-align:left}
+.hcards .ncard h3{font-size:16px;margin:8px 0 4px}
+.hcards .ncard p{font-size:12.5px;line-height:1.6}
+.hcards .nic{width:30px;height:30px}
+.hero2{padding:16px 0 20px}
+.hero2 .lineup{margin-top:20px}
+.hero2 .stats{margin-top:20px}
+.hero2 .stats div{padding:10px 8px}
+@media (max-width:1100px){.hcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.hcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.home main{display:block;min-height:0}
+body.home #overview.on{display:block;min-height:0}
+body.home main{display:block;min-height:0}
+body.home #overview.on{display:block;min-height:0}
+.treebox{background:none;border:0;border-radius:0}
+.node .ring{fill:none;stroke-width:2.5}
+.node.sel .ring{stroke:var(--accent)!important;stroke-width:4}
+.node:hover .ring{stroke-width:4}
+.node:focus-visible{outline:none}
+.node:focus-visible .ring{stroke:var(--deep)!important;stroke-width:4}
+.node text{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.node text.sub{font-size:12px;font-weight:400;fill:var(--muted)}
